@@ -125,6 +125,9 @@ button:hover,.choices a:hover{color:#b6fcff;background:#10263f;border-color:var(
 .choices a{padding:.9rem 1.2rem;box-shadow:0 3px #313c5f;gap:1.5rem;justify-content:center;min-width:222px}
 .choices a.primary,.primary{color:#101327;background:#ffda4b;border-color:#ffde59;box-shadow:0 3px #cf8a1b}
 .choices a.primary:hover,.primary:hover{background:#ffe87d;border-color:#ffe87d;color:#00111f}
+.choices a[href="/join"]{color:#071b28;background:#31e4cb;border-color:#5cefd8;box-shadow:0 3px #10887e}
+.choices a[href="/join"]:is(:hover,:focus-visible){color:#031827;background:#6bf5dd;border-color:#94ffeb}
+.choices a[href="/join"]:active{background:#23ccb8;box-shadow:0 1px #10887e}
 .hint,small,footer{color:#a5aec7}
 #welcome .hint{margin-top:1.6rem}
 .link,button.link{font-weight:500;font-size:.88rem;color:#8ddbdc}
