@@ -1,0 +1,24 @@
+{
+  "name": "yawn-network",
+  "version": "0.1.0",
+  "description": "A direct, consent-based connection between two browsers on a trusted local network.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:yawn-ai/yawn-network",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "start": "node local.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.8.0",
+    "@vercel/functions": "4.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

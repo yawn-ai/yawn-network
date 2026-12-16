@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.log
+*.zip
+*.yawn
+*.pem
+*.key
+*.local
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+
+.vercel

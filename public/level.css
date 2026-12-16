@@ -1,0 +1,78 @@
+/* SPDX-License-Identifier: MIT */
+.firefly-level {
+  color: #152c45;
+  background: #fcfaf4;
+  border: 1px solid #d8ded5;
+  border-radius: 20px;
+  box-shadow: 0 5px 0 #152c4510;
+  font: 500 1rem/1.4 system-ui, sans-serif;
+  margin: 1rem auto;
+  max-width: 960px;
+  overflow: hidden;
+}
+.firefly-level .fly-heading,
+.firefly-level .fly-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .8rem;
+  padding: .85rem clamp(.8rem, 3%, 1.25rem);
+}
+.firefly-level .fly-heading strong {
+  letter-spacing: -.035em;
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-weight: 800;
+}
+.firefly-level .fly-heading span {
+  background: #fff0bc;
+  border-radius: 30px;
+  padding: .25rem .8rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.firefly-level canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: manipulation;
+  background: #142341;
+}
+.firefly-level .fly-controls > div {
+  flex: 1 1 20rem;
+}
+.firefly-level .fly-controls p {
+  font: inherit;
+  font-size: .92rem;
+  line-height: 1.45;
+  margin: .24rem 0 0;
+  color: #465969;
+}
+.firefly-level .fly-controls button {
+  background: #007265;
+  color: #fff;
+  border-radius: 14px;
+  padding: .7rem 1rem;
+  border: none;
+  min-height: 46px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.firefly-level .fly-controls button:hover:not(:disabled) { background: #005449 }
+.firefly-level .fly-controls button:disabled {
+  opacity: 1;
+  cursor: default;
+  color: #155045;
+  background: #dceddf;
+}
+.firefly-level button:focus-visible { outline: 3px solid #152c45; outline-offset: 2px }
+.firefly-level canvas:focus-visible { outline: 3px solid #ffcf40; outline-offset: -3px }
+@media (max-width: 570px) {
+  .firefly-level .fly-controls button { width: 100% }
+  .firefly-level .fly-controls p { font-size: .9rem }
+}

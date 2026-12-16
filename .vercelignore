@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.git/
+.github/
+.env*
+*.log
+*.zip
+*.yawn
+test/
+docs/
+scripts/
+test-results/
+*.local
