@@ -52,6 +52,7 @@
   </div>
   <p class="hint">Encrypted setup lasts up to five minutes. No server relays your play.</p>
   <button class="link" id="manual">Pair offline with files</button>
+  <a class="projects-link" href="/company">Review project files →</a>
  </section>
  <section class="panel" id="setup" hidden>
   <div class="row"><span class="eyebrow" id="stage">Pair devices</span><button class="link cancel">Cancel</button></div>
@@ -83,6 +84,7 @@
   <div class="tabs" role="group" aria-label="Connected activities">
    <button data-view="notes" aria-pressed="true">Notes</button>
    <button data-view="share" aria-pressed="false">Scene &amp; Company</button>
+   <button data-view="projects" aria-pressed="false">Projects</button>
    <button data-view="play" aria-pressed="false">Play together</button>
   </div>
   <div class="panel" id="notes">
@@ -118,6 +120,49 @@
     <h2>Lantern Trail</h2><p id="playguide">Two fireflies, five flowers. Both players need to join. Only movement and flower progress travel between you.</p>
     <button class="primary" id="game">Join the trail</button><div id="level"></div>
   </div>
+  <section class="panel" id="projects" hidden aria-labelledby="project-title">
+   <div class="row"><div><span class="eyebrow" id="local-label">On this device</span><h2 id="project-title">Project files</h2></div>
+    <button id="clear-project" class="link" hidden>Clear this tab</button></div>
+   <p class="hint">Bring a graph, notes or both. Compare them here before you keep or share a copy.</p>
+   <div class="project-pick">
+    <label for="project-key">Project<input id="project-key" maxlength="64" placeholder="e.g. nestheads" autocomplete="off" spellcheck="false" list="project-ideas"></label>
+    <datalist id="project-ideas"><option value="nestheads"></option><option value="termitrader"></option><option value="yawn-ai"></option><option value="yawn-media"></option><option value="yawn-network"></option><option value="yawn-company"></option><option value="longevity"></option></datalist>
+    <div><input type="file" id="add-project" hidden multiple accept=".json,.yawn,.zip,.txt,.md"><button class="primary" id="choose-project">Choose files</button></div>
+   </div>
+   <p class="hint" id="file-types">.yawn, JSON, Markdown, plain text or ZIP · up to 1 MiB of text. Scripts stay out.</p>
+   <p role="status" id="project-status"></p>
+   <section id="transfer" hidden aria-label="File transfer">
+    <p role="status" id="wire-status"></p>
+    <progress id="wire-progress" max="100" hidden aria-label="Project transfer progress"></progress>
+    <div class="project-actions"><button class="primary" id="allow-transfer" hidden>Receive for review</button>
+     <button id="decline-transfer" hidden>Decline</button></div>
+   </section>
+   <section id="project-review" hidden aria-label="Review incoming files">
+    <h3 id="project-before" tabindex="-1">Review the selection</h3>
+    <p class="hint" id="changes"></p>
+    <div id="incoming-files"></div>
+    <p class="hint" id="skip-list"></p>
+    <div id="conflict-box" hidden>
+     <h3>Two versions</h3><p id="conflict-list"></p>
+     <p>Compare the files. Keep both as separate sources or choose the one you want. Nothing gets overwritten.</p>
+     <label><input type="checkbox" id="allow-both"> Keep competing versions for review</label>
+    </div>
+    <div class="project-actions"><button id="merge" class="primary">Keep selected files</button><button id="reject">Discard</button></div>
+   </section>
+   <section id="project-current" hidden aria-label="Kept project files">
+    <div class="project-totals" id="project-totals"></div>
+    <div id="current-files"></div>
+    <div id="map-overview"></div>
+    <div class="project-actions"><button id="save-project">Save .yawn</button><button id="save-ledger">Save for Yawn Company</button></div>
+    <p id="save-hint" class="hint">In Yawn Company, open the matching company and bring the JSON into History. It arrives as context for review. The .yawn file keeps the complete sources and relationships.</p>
+    <div id="project-send" hidden>
+     <label><input type="checkbox" id="consent-send"> I reviewed these files and can share them with this person.</label>
+     <p class="hint">An offer shares the project name, file count, size and fingerprint. Files follow only after approval. The recipient can save a copy.</p>
+     <button class="primary" id="offer-project" disabled>Offer files</button>
+    </div>
+   </section>
+   <p class="hint privacy">Text stays in this tab until you save or share it. Keep secrets and personal information out. Closing or disconnecting clears this workspace.</p>
+  </section>
   <p role="status" id="notice"></p>
  </section>
  <p id="problem" role="alert"></p>
@@ -141,6 +186,6 @@
  <details><summary>Can I use this over the internet?</summary><p>This version is for trusted local networks. Both tabs must stay open. Guest networks or isolated virtual machines can block connections. Never turn off network protections to make it work.</p></details>
  <details><summary>Does it run in a virtual machine?</summary><p>It runs in the browser you opened. You can use a separate virtual machine you control. The site cannot create one or verify isolation. See the <a href="https://github.com/yawn-ai/yawn-network/blob/main/docs/isolation.md" rel="noreferrer" target="_blank">isolation guide ↗</a>.</p></details>
  <details><summary>What protects the link?</summary><p>The app combines ML-KEM-768 and X25519, then encrypts each direction with AES-256-GCM. Both people must compare and approve the codes. This experimental combination has no independent security audit or guarantee against future attacks.</p></details>
- <details><summary>Will this sync Company or Nestheads?</summary><p>You choose a scene or note to share. Your accounts, game saves, files and Company history stay separate. The installed Company app has its own pairing check.</p></details>
+ <details><summary>Will this sync Company or Nestheads?</summary><p>Open Projects to review, merge and save selected maps and documents. Each person approves the transfer and reviews incoming files. Bring the saved JSON into the matching Company history separately. Accounts and game saves stay on their original devices.</p></details>
 </dialog>
 </body></html>

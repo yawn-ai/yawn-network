@@ -23,3 +23,17 @@ The temporary Company v1 files carry network addresses and connection secrets. K
 These files do not resume a game, change a level, grant access or synchronize accounts. Review wording for private details. A format check cannot identify every secret in ordinary prose.
 
 The adapter accepts a strict subset of Company v1 host-only data channels and Nestheads scene formats. It checks both ends and limits the encoded file payload to 8,000 UTF-8 bytes. Company itself accepts larger pairing files. If a browser's description is unsupported, use the original private Company file exchange between the intended devices.
+
+## Review or combine projects
+
+1. Open [Projects](https://yawn.network/company) on a trusted computer. Enter the same project name on both devices. Reviewing your own files works before you pair.
+2. Choose a scoped `.yawn` file, a JSON record, Markdown, plain text or a small ZIP. Expand each source to inspect it and uncheck anything you want to leave out. The review reads text in the current tab. It skips scripts and binary assets. Check for personal data yourself. The format checks cannot recognize every secret.
+3. Keep the selection. Conflicting versions stay separate, including their links. The same bytes count once. A source fingerprint identifies the file contents. It cannot establish authorship or the truth of a claim.
+4. On a trusted local network, start a connection on one device and join on the other. Compare all four verification groups on both devices. Both people must approve the link. Use harmless test data while evaluating this experimental software.
+5. Select **Projects**. Confirm you may share the kept files. **Offer files** sends the project name, file count, bytes and SHA-256 digest. The receiver must approve before the text travels. They can decline, discard or keep a selection. A verified receipt confirms a matching copy arrived for review. It says nothing about acceptance.
+6. Use **Save .yawn** on each device for a complete copy. To send changes back, offer the merged selection in the opposite direction and repeat both reviews. Save before disconnecting. The tab clears the selection on disconnect.
+7. Use **Save for Yawn Company** for a JSON reading copy. In the matching local company, choose the file in **Bring in a file or folder**. Inspect the sources and choose what to keep as context. Account settings, approvals, rights and job status never transfer through this feature.
+
+The combined review accepts up to 48 files, 1 MiB of UTF-8 source text, 256 KiB per file, 320 nodes and 768 links. ZIP archives must be ordinary single-disk store or deflate archives, up to 2 MiB and 72 entries. Use the existing **Scene & Company** activity for pairing invitations. Never use a full company database, company export, private account file or credential as project input.
+
+Run `npm test` and `npm run build`. With Chrome and Playwright available to the authoring environment, start the local site with `npm start` and run `node scripts/project-check.cjs` from a separate terminal. The proof uses two fresh profiles and synthetic changes. A separate hosted check can exercise the public pairing service with `node scripts/project-check.cjs https://yawn.network`.
