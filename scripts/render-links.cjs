@@ -44,7 +44,12 @@ async function build(){
 <meta name="twitter:image" content="${art}">
 <meta name="twitter:image:alt" content="${e(alt)}">
 <!-- end public link -->`
-   const doc=source.replace(region,()=>block)
+   const template=id==='company'?source
+     .replace('Human to <span>human.</span>','Bring the work <span>together.</span>')
+     .replace('Pair two browsers on the same network. Share notes and play together, directly.','Review a project here, or pair two computers to compare your changes.')
+     .replace('  <a class="projects-link" href="/company">Review project files →</a>','')
+     .replace('Encrypted setup lasts up to five minutes. No server relays your play.','Use the same trusted network for pairing. You can review files without connecting.'):source
+   const doc=template.replace(region,()=>block)
    assert.equal(doc.match(/<title>/g)?.length,1)
    assert.equal(doc.match(/<meta name="description"/g)?.length,1)
    write('public/'+id+'.html',doc.trimEnd()+'\n')
@@ -86,6 +91,7 @@ const pages=[
  {id:'index',title:'Pair two devices',desc:source.match(/name="network-summary" content="([^"]+)"/)[1],headline:'Human to|human.',caption:'Connect two browsers. Play together.'},
  {id:'start',title:'Start a connection',desc:'Begin on one device, then enter the temporary pairing key on the other. Keep the key between the two participants.',headline:'Start a|connection',caption:'Use the first device.',private:true},
  {id:'join',title:'Join with a key',desc:'Bring the key from your other device, then check that the verification details match on both screens.',headline:'Join with|a key',caption:'Use the second device.',private:true},
+ {id:'company',title:'Review project files',desc:'Compare .yawn graphs and supporting documents on your device. Keep both versions of a change and offer a reviewed copy to another computer.',headline:'Bring the work|together.',caption:'Review and merge project files.'},
  {id:'dave',title:'Connect with Dave',desc:'Open a pairing screen for an invitation from Dave. Verify the person and the matching details separately before continuing.',headline:'Connect|with Dave',caption:'An invitation to pair two devices.',private:true}
 ]
 function visual(info){

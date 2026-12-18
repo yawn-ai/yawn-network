@@ -1,3 +1,4 @@
+import {projectDesk} from './project-desk.js'
 import {showFlow} from './flow.js'
 import {Link} from './link.js'
 import {Rendezvous} from './rendezvous.js'
@@ -12,6 +13,8 @@ const pages=['welcome','setup','room']
 let active
 const diagram=showFlow($('signal'),$('motion'))
 const dave=location.pathname==='/dave'
+const projectsPage=['/company','/company.html'].includes(location.pathname)
+const desk=projectDesk({download,notice:message=>{if($('projects').hidden)say('notice',message)}})
 if(dave){
   document.title='Connect with Dave · Yawn Network'
   say('remote','Dave')
@@ -35,6 +38,7 @@ function step(title,guide,status='') {
 function end(reason='Disconnected. Start a new connection when you’re ready.') {
   const s=active
   active=null
+  desk.clear()
   if(s){
     clearInterval(s.tick)
     clearTimeout(s.wait)
@@ -52,10 +56,11 @@ function end(reason='Disconnected. Start a new connection when you’re ready.')
   $('export').onclick=null
   $('yes').disabled=false
   $('enter').querySelector('button').disabled=false
-  if(location.pathname!=='/')history.replaceState(null,'','/')
-  document.title='Yawn Network · Pair two devices'
+  if(!projectsPage&&location.pathname!=='/')history.replaceState(null,'','/')
+  if(!projectsPage)document.title='Yawn Network · Pair two devices'
   say('remote','Peer')
   page('welcome')
+  if(projectsPage)desk.offline()
   say('problem',reason)
 }
 function download(name,text) {
@@ -107,7 +112,8 @@ function session(host) {
       say('timer','')
       say('code','')
       page('room')
-      view('notes')
+      desk.room()
+      view(projectsPage?'projects':'notes')
       renderGame(s)
       $('connected').focus()
       s.challenge=crypto.randomUUID()
@@ -116,6 +122,7 @@ function session(host) {
     },
     onMessage(value){if(active===s&&s.ready)receive(s,value)}
   })
+  desk.setup()
   page('setup')
   say('stage','Pair · 1 of 2')
   return s
@@ -323,6 +330,9 @@ function receive(s,m){
   }else if(m.type==='pong'&&s.challenge&&m.value===s.challenge){
     s.challenge=null
     say('roundtrip','Two-way link verified.')
+    desk.connect(event=>send(s,{type:'project',event}))
+  }else if(m.type==='project'&&s.replied&&!s.challenge){
+    desk.receive(m.event)
   }else if(m.type==='note'&&typeof m.text==='string'&&m.text.length<=900){
     append(m.text)
     if($('notes').hidden)say('notice','New note from the other device.')
@@ -385,7 +395,14 @@ function sayOffline(){
 $('faq').onclick=()=>$('questions').showModal()
 $('closefaq').onclick=()=>$('questions').close()
 $('manual').onclick=offline
-window.addEventListener('pagehide',()=>{if(active)end('')})
+window.addEventListener('pagehide',()=>{if(active)end('');else desk.clear()})
+if(projectsPage){
+  document.body.classList.add('local-project')
+  desk.offline()
+  const [first,second]=document.querySelectorAll('.choices a')
+  first.onclick=e=>{e.preventDefault();void start()}
+  second.onclick=e=>{e.preventDefault();join()}
+}
 if(local)offline()
 else if(location.pathname==='/start')void start()
 else if(location.pathname==='/join'||dave)join()

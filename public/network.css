@@ -175,3 +175,60 @@ input::placeholder,textarea::placeholder{color:#939db8}
 @media(max-width:390px){nav{gap:.72rem}.brand>span{font-size:1rem}.brand img{width:24px;height:24px}nav button{font-size:.78rem}footer{flex-wrap:wrap}#flow.small figcaption{font-size:.55rem}}
 @media(max-height:740px) and (min-width:680px){#flow{margin-bottom:1.4rem}#flow canvas{height:26vh}#flow.small{display:none}#welcome h1{font-size:3.6rem}main{padding-bottom:1.5rem}}
 #play .firefly-level .fly-controls p{color:#c5d0eb}
+#welcome .projects-link{display:inline-flex;margin:1rem .5rem 0;padding:.25rem;color:var(--green);font-weight:650}
+#projects{margin:1rem 0;min-width:0;overflow-wrap:anywhere}
+#projects h2{margin:.3rem 0}
+#projects h3{font-size:1.13rem;letter-spacing:-.025em;margin:.6rem 0}
+#projects .hint{line-height:1.5;margin:.4rem 0 .7rem}
+#projects .row{align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+#projects .privacy{margin:1rem 0 0;border-top:1px solid var(--border);padding-top:.8rem}
+#projects .project-pick{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;margin:1rem 0 0}
+#projects .project-pick label{margin:0;font-weight:700}
+#project-key{font-size:16px;margin:.4rem 0 0}
+#projects .project-pick .primary{padding-block:.85rem}
+#projects input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--green);margin:0 .25rem 0 0;vertical-align:middle}
+#projects .project-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0}
+#projects .project-actions:empty{display:none}
+#projects .project-actions button,#projects #offer-project{font-size:.92rem}
+#projects .record{display:flex;align-items:flex-start;gap:.5rem;margin:.4rem 0;padding:.66rem;border-radius:12px;background:#172239}
+#projects .record>label{margin:.25rem 0 0}
+#projects details{width:100%;min-width:0}
+#projects summary{font-weight:670;cursor:pointer;font-size:.96rem}
+#projects summary small{display:block;color:var(--muted);font-weight:500;font-size:.82rem;margin:.23rem 0 0 1.1rem}
+#projects pre{white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:16rem;font:400 .82rem/1.5 ui-monospace,monospace}
+#projects #map-overview{margin:.8rem 0}
+#projects #map-overview p{font-size:.86rem;padding:.45rem 0;line-height:1.4}
+#projects .project-totals{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #315170;border-radius:16px;margin:.8rem 0;overflow:hidden;text-align:center;background:linear-gradient(140deg,#102e38,#131931)}
+#projects .project-totals span{padding:.85rem .25rem;font-size:.88rem}
+#projects .project-totals b{display:block;line-height:1;font-size:1.65rem;letter-spacing:-.04em;margin-bottom:.34rem;color:#61e9df}
+#project-review,#transfer,#project-send,#conflict-box{border:1px solid #35536c;background:#0c182b;border-radius:15px;padding:.85rem;margin:.85rem 0}
+#conflict-box{background:#30241b;border-color:#8d6833}
+#projects :is(#project-status,#wire-status):not(:empty){font-size:.94rem;line-height:1.5;color:#83ebe3;font-weight:600;margin:.7rem 0}
+#projects progress{accent-color:var(--green);width:100%}
+#projects button:disabled{opacity:.45;cursor:default}
+#projects [tabindex="-1"]:focus{outline:none}
+#projects label{line-height:1.45}
+body.local-project #flow{margin-bottom:.5rem}
+body.local-project #welcome h1{font-size:clamp(2.1rem,5vw,3.3rem)}
+body.local-project #welcome .choices a{box-shadow:0 2px 0 var(--ink);padding:.65rem 1rem;font-size:.95rem}
+@media(max-width:560px){#projects .project-pick{grid-template-columns:1fr}#choose-project,#projects .project-actions button{width:100%}
+ #projects .record{padding:.5rem}#projects .project-totals b{font-size:1.33rem}#projects .project-totals span{font-size:.8rem}
+ #projects{padding:1rem}#projects summary{font-size:.9rem}#projects .record{gap:.2rem}}
+#projects .record details[open] summary{color:#a2f8f7}
+#projects summary small{color:#b3c2dd}
+#projects #conflict-box h3{color:#ffdb8e}
+#projects #conflict-box :is(p,label){color:#efdfc9}
+#projects pre{background:#070d1b;color:#d1dcf4;padding:.85rem;border-radius:10px}
+#projects summary:focus-visible,#projects input:focus-visible{outline:2px solid #7af4e1;outline-offset:3px}
+#projects #transfer:has(#wire-status:only-child){padding-bottom:0}
+#projects #transfer .project-actions:has(button:not([hidden])){display:flex}
+#projects #transfer .project-actions:not(:has(button:not([hidden]))){display:none}
+#projects:has(#project-review:not([hidden])) :is(.project-pick,#file-types){display:none}
+#projects .record label{cursor:pointer}
+@media(max-width:610px){
+ #room .tabs{display:grid;grid-template-columns:auto auto;gap:5px}
+ #room .tabs button{display:flex;align-items:center;justify-content:center;padding:.52rem .2rem;border:1px solid #253148}
+ #room .tabs button[aria-pressed=true]{border-color:#36808b}
+ #room #projects .project-pick{grid-template-columns:minmax(0,1fr) auto}
+ #room #projects #choose-project{padding-inline:.7rem;font-size:.89rem}
+}

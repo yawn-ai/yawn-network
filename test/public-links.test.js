@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto'
 test('public page previews describe a device role without a private pairing invitation',()=>{
  const routes=JSON.parse(readFileSync('vercel.json')).rewrites
  const art=new Set()
- for(const id of ['index','start','join','dave']){
+ for(const id of ['index','start','join','dave','company']){
   const page=readFileSync('public/'+id+'.html','utf8')
   const head=page.split('</head>')[0]
   const path=id==='index'?'/':'/'+id
@@ -24,5 +24,5 @@ test('public page previews describe a device role without a private pairing invi
   assert.ok(data.length>10000)
   art.add(createHash('sha256').update(data).digest('hex'))
  }
- assert.equal(art.size,4)
+ assert.equal(art.size,5)
 })
