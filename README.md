@@ -38,6 +38,12 @@ Open [the loopback page](http://127.0.0.1:3219/) on each computer, or use the Wi
 
 With Chrome and Playwright installed separately, run `node scripts/browser-check.cjs https://yawn.network`. Set `CHECK_DAVE=1` to test the Dave entrance. A public scene brief can be supplied through the optional `SAMPLE` file path. The check uses two clean contexts on the same computer. It does not establish that two separate computers can connect across a given network.
 
+## Public link cards
+
+The start, join and Dave addresses explain the role of each device. The card is a static picture. Its address never includes a key, a message, a file or a device identifier.
+
+Regenerate the public HTML pages and their 1200 × 630 JPEGs with `node scripts/render-links.cjs` from the repository root. The authoring tool uses Chrome and Playwright locally. Production serves the checked-in files. Rebuild after changing the source page, descriptions or artwork. Keep the link tests passing and review a narrow crop and a wide preview before release.
+
 ## Hosting and scope
 
 The Vercel configuration serves the built site and a same-origin, single-region introduction endpoint. Review request limits, logging, cache availability, abuse controls and costs before wider deployment. A restart or cache eviction can require a new invitation.

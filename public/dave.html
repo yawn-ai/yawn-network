@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040612">
+<meta name="network-summary" content="Connect two browsers on a trusted local network. Share a note, send a scene brief or play Lantern Trail together.">
+<!-- public link -->
+<title>Connect with Dave · Yawn Network</title>
+<meta name="description" content="Open a pairing screen for an invitation from Dave. Verify the person and the matching details separately before continuing.">
+<link rel="canonical" href="https://yawn.network/dave">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:site_name" content="Yawn Network">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yawn.network/dave">
+<meta property="og:title" content="Connect with Dave · Yawn Network">
+<meta property="og:description" content="Open a pairing screen for an invitation from Dave. Verify the person and the matching details separately before continuing.">
+<meta property="og:image" content="https://yawn.network/share-dave.jpg">
+<meta property="og:image:secure_url" content="https://yawn.network/share-dave.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connect with Dave · An invitation to pair two devices.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Connect with Dave · Yawn Network">
+<meta name="twitter:description" content="Open a pairing screen for an invitation from Dave. Verify the person and the matching details separately before continuing.">
+<meta name="twitter:image" content="https://yawn.network/share-dave.jpg">
+<meta name="twitter:image:alt" content="Connect with Dave · An invitation to pair two devices.">
+<!-- end public link -->
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/network.css">
+<link rel="stylesheet" href="/level.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="/" aria-label="Yawn Network home"><img alt="" width="33" height="33" src="/icon.svg"><span>yawn<span>.network</span></span></a>
+ <nav><button id="help">How it works</button><button id="faq">FAQs</button><a href="https://github.com/yawn-ai/yawn-network" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+</header>
+<main>
+ <noscript>JavaScript is required for browser pairing.</noscript>
+ <figure id="flow" aria-label="Encrypted introductions use a temporary server. After verification, notes and game moves travel directly between the two people.">
+  <canvas id="signal" width="1120" height="352" aria-hidden="true"></canvas>
+  <figcaption><span>You</span><b id="route">Direct connection</b><span id="remote">Peer</span></figcaption>
+ </figure>
+ <section id="welcome">
+  <h1>Human to <span>human.</span></h1>
+  <p class="lead">Pair two browsers on the same network. Share notes and play together, directly.</p>
+  <div class="choices">
+   <a class="primary" href="/start"><span>Start a connection</span><span aria-hidden="true">→</span></a>
+   <a href="/join"><span>Join with a key</span><span aria-hidden="true">↳</span></a>
+  </div>
+  <p class="hint">Encrypted setup lasts up to five minutes. No server relays your play.</p>
+  <button class="link" id="manual">Pair offline with files</button>
+ </section>
+ <section class="panel" id="setup" hidden>
+  <div class="row"><span class="eyebrow" id="stage">Pair devices</span><button class="link cancel">Cancel</button></div>
+  <h1 id="title" tabindex="-1"></h1><p id="guide"></p>
+  <div id="keyout" hidden>
+    <output class="code" id="key" aria-label="Temporary pairing key"></output>
+    <p class="hint">Enter this key only on your other screen. Keep it private.</p>
+  </div>
+  <form id="enter" hidden autocomplete="off">
+    <label for="keyin">Pairing key</label>
+    <input id="keyin" spellcheck="false" autocorrect="off" autocapitalize="characters" autocomplete="off" maxlength="55" required placeholder="26 characters">
+    <button class="primary">Connect devices <span aria-hidden="true">→</span></button>
+  </form>
+  <div id="files" hidden>
+   <button id="export" hidden></button>
+   <label id="filelabel" for="file"></label><input type="file" accept=".txt" id="file">
+  </div>
+  <div id="verify" hidden>
+    <output class="code" id="code" aria-label="Verification code"></output>
+    <div class="row"><button class="primary" id="yes">Codes match</button><button class="danger cancel">Different codes</button></div>
+  </div>
+  <p class="hint" id="status" aria-live="polite"></p>
+  <small id="timer"></small>
+ </section>
+ <section id="room" hidden>
+  <div class="row roomhead"><div><span class="eyebrow live">Paired</span><h1 tabindex="-1" id="connected">Two devices connected</h1></div>
+   <button class="danger cancel">Disconnect</button></div>
+  <p><strong id="roundtrip" aria-live="polite"></strong> Notes clear when you leave. Use harmless test data.</p>
+  <div class="tabs" role="group" aria-label="Connected activities">
+   <button data-view="notes" aria-pressed="true">Notes</button>
+   <button data-view="share" aria-pressed="false">Scene &amp; Company</button>
+   <button data-view="play" aria-pressed="false">Play together</button>
+  </div>
+  <div class="panel" id="notes">
+   <h2>Send a note</h2>
+   <div id="thread" role="log" aria-label="Session notes"></div>
+   <form id="message" autocomplete="off">
+    <label for="note">Only your paired device receives this.</label>
+    <textarea maxlength="900" id="note" rows="3" spellcheck="false" autocomplete="off" required placeholder="Try a hello from this screen…"></textarea>
+    <button class="primary">Send note</button>
+   </form>
+  </div>
+  <div class="panel" id="share" hidden>
+   <h2>Share a scene or a Company link</h2>
+   <p>Choose a Nestheads brief, a reviewed scene note or a local Company invitation. Check the preview before sending. Game saves stay on your device.</p>
+   <details id="handover"><summary>Connect local Company without a file</summary>
+    <p>In <a href="http://127.0.0.1:3100/media" target="_blank" rel="noreferrer">Company ↗</a> open Yawn Network and copy the invitation or reply. Paste it below, then send the preview. Only use a private clipboard without syncing across devices.</p>
+    <label for="company">Company invitation or reply</label>
+    <textarea id="company" maxlength="32768" autocomplete="off" spellcheck="false" rows="2"></textarea>
+    <button id="review">Review before sending</button>
+   </details>
+   <label for="select">Or choose a scene or invitation file</label>
+   <input type="file" id="select" accept=".yawn,.json,.txt">
+   <div id="preview" hidden><h3 id="preview-title"></h3><pre id="preview-body"></pre><button class="primary" id="sendfile">Send preview</button></div>
+   <p class="hint" role="status" id="filehint"></p>
+   <div id="received" hidden><h3 id="received-title"></h3><pre id="received-body"></pre>
+    <button id="copyCompany" hidden>Copy for Company</button>
+    <button id="save">Save received file</button>
+    <p class="hint" id="copyHint" role="status"></p>
+   </div>
+   <details><summary>Using the separate Company connection</summary><p>Open <a href="http://127.0.0.1:3100/media" rel="noreferrer" target="_blank">Company on this device ↗</a>. The installed app has its own link and requires its own verification. Only use local invitations from your trusted peer. This website cannot access your Company account.</p></details>
+  </div>
+  <div class="panel" id="play" hidden>
+    <h2>Lantern Trail</h2><p id="playguide">Two fireflies, five flowers. Both players need to join. Only movement and flower progress travel between you.</p>
+    <button class="primary" id="game">Join the trail</button><div id="level"></div>
+  </div>
+  <p role="status" id="notice"></p>
+ </section>
+ <p id="problem" role="alert"></p>
+</main>
+<footer><span>Yawn Network · Experimental</span><button class="link" id="motion">Pause motion</button><a href="/licenses.txt" target="_blank" rel="noreferrer">MIT &amp; credits</a></footer>
+<dialog aria-labelledby="about">
+ <div class="row"><h2 id="about">How it works</h2><button id="done">Close</button></div>
+ <div class="paths"><div><span>01</span> You ⇢ Encrypted setup ⇠ Peer</div><div><span>02</span> You ⟷ Peer</div></div>
+ <ol><li>On one screen, open <b>yawn.network/start</b>. On the other, open <b>yawn.network/join</b>.</li>
+ <li>Type the private key from the first screen on the second. Both browsers need the same trusted local network.</li>
+ <li>Compare all four groups on both screens. If any differ, disconnect. Approve only when they match.</li></ol>
+ <h3>What travels where?</h3>
+ <p>Vercel serves this app and handles encrypted connection details for up to five minutes. It can see connection metadata, including IP addresses. The key stays in the browsers. After pairing, notes and game events go directly to the other browser.</p>
+ <p>Closing a tab ends the link. A peer can keep a copy of what you share. The offline file option skips the setup server.</p>
+ <p>This experimental protocol uses hybrid key exchange and has no independent security audit. Use harmless test data. <a href="https://github.com/yawn-ai/yawn-network/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Security limits ↗</a></p>
+</dialog>
+<dialog id="questions" aria-labelledby="questions-title">
+ <div class="row"><h2 id="questions-title">FAQs</h2><button id="closefaq">Close</button></div>
+ <details open><summary>Does a server see my messages?</summary><p>We use a server to help the browsers meet. It handles encrypted setup packets, IP addresses and timing. Once paired, the browsers exchange data directly. Anyone with control of your browser or the code it runs could still see what you type.</p></details>
+ <details><summary>How do I connect with Dave?</summary><p>Go to <a href="/dave">yawn.network/dave</a> with a fresh key from Dave. Compare codes with him in person. This page does not locate Dave or verify his identity.</p></details>
+ <details><summary>Can I use this over the internet?</summary><p>This version is for trusted local networks. Both tabs must stay open. Guest networks or isolated virtual machines can block connections. Never turn off network protections to make it work.</p></details>
+ <details><summary>Does it run in a virtual machine?</summary><p>It runs in the browser you opened. You can use a separate virtual machine you control. The site cannot create one or verify isolation. See the <a href="https://github.com/yawn-ai/yawn-network/blob/main/docs/isolation.md" rel="noreferrer" target="_blank">isolation guide ↗</a>.</p></details>
+ <details><summary>What protects the link?</summary><p>The app combines ML-KEM-768 and X25519, then encrypts each direction with AES-256-GCM. Both people must compare and approve the codes. This experimental combination has no independent security audit or guarantee against future attacks.</p></details>
+ <details><summary>Will this sync Company or Nestheads?</summary><p>You choose a scene or note to share. Your accounts, game saves, files and Company history stay separate. The installed Company app has its own pairing check.</p></details>
+</dialog>
+</body></html>
