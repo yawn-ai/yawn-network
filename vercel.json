@@ -2,9 +2,9 @@
   "framework": null,
   "regions": ["iad1"],
   "rewrites": [
-    {"source":"/start","destination":"/index.html"},
-    {"source":"/join","destination":"/index.html"},
-    {"source":"/dave","destination":"/index.html"}
+    {"source":"/start","destination":"/start.html"},
+    {"source":"/join","destination":"/join.html"},
+    {"source":"/dave","destination":"/dave.html"}
   ],
   "buildCommand": "npm run build",
   "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",

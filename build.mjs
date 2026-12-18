@@ -1,7 +1,8 @@
 import {build} from 'esbuild'
 import {mkdirSync,readFileSync,copyFileSync,writeFileSync,readdirSync} from 'node:fs'
 
-const assets=['index.html','network.css','level.css','icon.svg']
+const pages=['index','start','join','dave']
+const assets=['network.css','level.css','icon.svg',...pages.flatMap(p=>[p+'.html','share-'+p+'.jpg'])]
 mkdirSync('dist',{recursive:true})
 for (const name of assets) copyFileSync('public/'+name,'dist/'+name)
 const result=await build({entryPoints:['src/app.js'],bundle:true,platform:'browser',format:'esm',target:'es2022',
