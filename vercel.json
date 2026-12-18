@@ -2,6 +2,7 @@
   "framework": null,
   "regions": ["iad1"],
   "rewrites": [
+    {"source":"/transfer","destination":"/transfer.html"},
     {"source":"/start","destination":"/start.html"},
     {"source":"/join","destination":"/join.html"},
     {"source":"/company","destination":"/company.html"},

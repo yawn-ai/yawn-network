@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8fbf9">
+<title>Transfer pictures · Yawn Network</title>
+<meta name="description" content="Send selected pictures straight from one browser to another on a trusted network. Compare the codes, approve a batch, and verify the copies.">
+<link rel="canonical" href="https://yawn.network/transfer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yawn.network/transfer">
+<meta property="og:title" content="Transfer pictures · Yawn Network">
+<meta property="og:description" content="Move original pictures between your own devices. Both screens approve each connection.">
+<meta property="og:image" content="https://yawn.network/share-index.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yawn.network/share-index.jpg">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/transfer.css">
+<script src="/transfer.js" type="module"></script>
+</head>
+<body>
+<header>
+  <a href="/" class="brand"><img src="/icon.svg" alt="" width="32" height="32">Yawn Network</a>
+  <button hidden id="disconnect" type="button">Disconnect</button>
+</header>
+<main>
+  <section id="page">
+    <div id="art" aria-hidden="true">
+      <svg viewBox="0 0 400 134" fill="none" stroke="#103442" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#9cdccc" stroke-width="2" stroke-dasharray="1 8" d="M18 66H382"/>
+        <rect x="49" y="14" width="64" height="106" rx="13" fill="#133c45"/>
+        <rect x="49" y="10" width="64" height="106" rx="13" fill="#effff9"/>
+        <path d="M74 18h14M74 107h14"/>
+        <rect x="60" y="31" width="42" height="56" rx="6" fill="#77ead0"/>
+        <path d="M62 70l11-12 9 7 10-13 9 12" stroke="#116852"/>
+        <circle cx="71" cy="42" r="4" fill="#fff" stroke="none"/>
+        <path d="M119 70C160 70 151 42 193 42s49 27 74 27" stroke="#168f7c" stroke-dasharray="2 8"/>
+        <rect x="252" y="31" width="114" height="75" rx="8" fill="#e6f3ff"/>
+        <rect x="262" y="41" width="94" height="53" rx="3" fill="#1c384c"/>
+        <path d="M239 106h140l-8 9H247z" fill="#b9c9df"/>
+        <path d="M289 58h13l5 5h21v19h-39z" fill="#ffcf65" stroke="#f9dd94" stroke-width="2"/>
+        <g class="picture">
+          <rect x="158" y="22" width="70" height="72" rx="12" fill="#fff"/>
+          <rect x="166" y="30" width="54" height="50" rx="6" fill="#b1adff" stroke-width="2.5"/>
+          <path d="M166 64l15-11 12 10 10-7 17 13v6l-4 5h-44l-6-5z" fill="#79f3d6" stroke-width="2.5"/>
+          <circle cx="204" cy="42" r="6" stroke="none" fill="#fff6ad"/>
+          <path d="M184 87h18" stroke-width="2.5"/>
+        </g>
+        <path d="M129 18v12m-6-6h12m94 72v10m-5-5h10" stroke="#7d68f1" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="step" id="label">Device to device</div>
+    <h1 id="title" tabindex="-1">Move your pictures</h1>
+    <p id="guide">Open this page on both devices using the same trusted Wi-Fi. Start on the computer that will keep the copies.</p>
+    <div id="welcome" class="row">
+      <button id="receiver" class="primary" type="button">Receive on computer</button>
+      <button id="sender" type="button">Send from phone</button>
+    </div>
+    <div id="invite" hidden>
+      <p class="link">yawn.network/transfer</p>
+      <div id="key"></div>
+      <p class="small" id="timer"></p>
+    </div>
+    <form id="enter" hidden autocomplete="off">
+      <label for="input">Pairing key from the computer</label>
+      <input autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" id="input" maxlength="48" placeholder="Enter the key shown there" required>
+      <button class="primary" type="submit">Connect</button>
+    </form>
+    <div hidden id="check">
+      <div id="compare"></div>
+      <div class="row"><button class="primary" id="approve" type="button">All four groups match</button><button type="button" id="mismatch">They differ</button></div>
+    </div>
+    <div hidden id="pick">
+      <input id="selection" type="file" multiple hidden>
+      <div class="row"><button id="browse" type="button">Choose files</button><button id="offer" type="button" class="primary" hidden>Offer pictures</button></div>
+      <p class="small">JPEG, PNG, GIF and WebP · Up to 32 MiB each, 512 files and 512 MiB in a batch. Camera metadata stays in the copies.</p>
+    </div>
+    <div hidden id="batch">
+      <p class="highlight" id="batchInfo"></p>
+      <button class="primary" id="allow" type="button">Choose Yawn Inbox and save</button>
+    </div>
+    <div hidden id="progress">
+      <progress id="bar" max="100" value="0" aria-label="Data transferred"></progress>
+      <p id="meter"></p>
+    </div>
+    <div class="row" id="done" hidden>
+      <button id="again" type="button" class="primary">Another batch</button>
+      <button id="finish" type="button">Finish</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <noscript>JavaScript is required for the direct connection.</noscript>
+  </section>
+  <details>
+    <summary>Privacy and setup</summary>
+    <p>Use two devices you trust. The setup service sees network information and briefly holds encrypted connection details. The browsers exchange the selected files directly. There is no relay fallback for the files.</p>
+    <p>For a local iPhone copy, use Share in the original app, choose Save to Files and select On My iPhone. In Safari, choose files from that local folder. Stay on the transfer screen.</p>
+    <p>In desktop Chrome or Edge choose a dedicated folder named <b>Yawn Inbox</b> on a local drive, outside synced folders. Approve only files you expect. A transfer makes copies. It does not remove originals or add pictures to a conversation.</p>
+    <p>This is experimental software. Use a non-sensitive test picture first. Keep secrets, health records and children’s data off this connection. If your network blocks pairing, use another trusted network or a cable. Leave network protections on.</p>
+  </details>
+</main>
+<footer><span>Yawn Network</span><span>Experimental · No account required</span></footer>
+</body>
+</html>
